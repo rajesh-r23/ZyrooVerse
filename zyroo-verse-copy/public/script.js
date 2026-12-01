@@ -1,8 +1,4 @@
 
-// ===============================
-// NAVBAR ACTIVE LINK
-// ===============================
-
 const navLinks = document.querySelectorAll(".nav-link");
 const indicator = document.querySelector(".nav-indicator");
 

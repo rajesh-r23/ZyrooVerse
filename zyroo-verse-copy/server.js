@@ -10,16 +10,31 @@ const app = express();
 app.use(express.json());
 
 app.use(express.static(path.join(__dirname, "public")));
+let isConnected = false;
 
 async function connectDB(req, res, next) {
     try {
-        if (mongoose.connection.readyState !== 1) {
-            await mongoose.connect(process.env.MONGO_URI);
+        if (isConnected && mongoose.connection.readyState === 1) {
+            return next();
         }
+
+        await mongoose.connect(process.env.MONGO_URI);
+
+        isConnected = true;
+        console.log("MongoDB Connected Successfully!");
+
         next();
+
     } catch (error) {
-        console.error("MongoDB Connection Failed:", error);
-        res.status(500).json({ message: "Database connection failed" });
+        isConnected = false;
+
+        console.error("MongoDB Connection Failed:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Database connection failed",
+            error: error.message
+        });
     }
 }
 
