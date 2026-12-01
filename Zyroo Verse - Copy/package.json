@@ -1,13 +1,13 @@
 
 {
-  "name": "zyroo-verse---copy",
+  "name": "zyroo-verse",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "description": "Zyroo Verse Gift Store",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
-},
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
