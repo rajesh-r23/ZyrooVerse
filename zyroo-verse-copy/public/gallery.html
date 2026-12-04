@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyroo Verse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Story+Script&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=Outfit:wght@100..900&family=Rouge+Script&display=swap" rel="stylesheet">
+
+</head>
+<body class="galleryBody">
+     
+    <nav class="navbar">
+        
+      <div class="brandName">
+        <div class="brand-logo"><img src="assets/images/Zyroo.logo.webp" alt=""></div>
+        <div class="brand-info">
+            <h2>Zyroo Verse</h2>
+            <span>Zyroo handmade🎨🖌️</span>
+        </div>
+      </div>
+      <div class="nav-links">
+    <span class="nav-indicator"></span>
+
+    <a href="index.html" class="nav-link" id="home">Home</a>
+    <a href="shop.html" class="nav-link" id="shop">Shop</a>
+    <a href="gallery.html" class="nav-link" id="gallery">Gallery</a>
+
+</div>
+        <div class="nav-icons">
+            <button aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+              <button aria-label="Cart" onclick="window.location.href='cart.html'">
+    <i class="fa-solid fa-shopping-cart"></i>
+    <span class="cart-count">0</span>
+</button>
+     </div>
+    
+    <div class="menubar">
+        <div class="menuline"></div>
+        <div class="menuline"></div>
+        <div class="menuline"></div>
+    </div>
+        </nav>
+
+    <main class="gallery-page">
+      <div class="shop-title">
+        <h1>Gallery</h1>
+        <p>Let's see our Creations</p>
+      </div>
+      <div id="insta-feed" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+<script>
+fetch("/api/instagram")
+  .then(r => r.json())
+  .then(({ data }) => {
+    document.getElementById("insta-feed").innerHTML = data.map(p =>
+      `<a href="${p.permalink}" target="_blank" rel="noopener">
+         <img src="${p.media_type === 'VIDEO' ? p.thumbnail_url : p.media_url}"
+              alt="" style="width:100%;aspect-ratio:1;object-fit:cover">
+       </a>`).join("");
+  })
+  .catch(() => {});
+</script>
+
+   <div class="craft-infoTitle">
+            <h1>Stay Connect with <span> Us</span></h1>
+             <a href="https://www.instagram.com/zyroo_verse_studio/" class="social" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+      </a><h3 style="padding: 5px;">instagram</h3>
+    </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
