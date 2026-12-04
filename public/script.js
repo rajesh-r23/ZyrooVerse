@@ -558,9 +558,7 @@ async function loadInstagramPosts() {
     try {
         instaFeed.innerHTML = "<p>Loading Instagram posts...</p>";
 
-        const response = await fetch(
-            "http://localhost:5000/api/instagram/posts"
-        );
+        const response = await fetch("/api/instagram/posts");
 
         const result = await response.json();
 
