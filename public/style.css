@@ -1234,6 +1234,72 @@ section {
     cursor: pointer;
 }
 
+
+
+
+#insta-feed {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.insta-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.insta-image-link {
+    display: block;
+    overflow: hidden;
+}
+
+.insta-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.insta-card:hover img {
+    transform: scale(1.04);
+}
+
+.insta-caption {
+    padding: 12px;
+}
+
+.insta-caption p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.insta-caption a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #A83B19;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    #insta-feed {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+
+
 @media(max-width: 768px) {
     .product-details {
         flex-direction: column;

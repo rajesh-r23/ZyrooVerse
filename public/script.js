@@ -548,3 +548,80 @@ window.updateCartCount = function () {
 };
 
 document.addEventListener("DOMContentLoaded", updateCartCount);
+
+
+async function loadInstagramPosts() {
+    const instaFeed = document.getElementById("insta-feed");
+
+    if (!instaFeed) return;
+
+    try {
+        instaFeed.innerHTML = "<p>Loading Instagram posts...</p>";
+
+        const response = await fetch(
+            "http://localhost:5000/api/instagram/posts"
+        );
+
+        const result = await response.json();
+
+        if (!result.success || !result.posts.length) {
+            instaFeed.innerHTML = "<p>No Instagram posts available.</p>";
+            return;
+        }
+
+        instaFeed.innerHTML = "";
+
+        result.posts.forEach(post => {
+            const image = post.media_type === "VIDEO"
+                ? post.thumbnail_url
+                : post.media_url;
+
+            if (!image) return;
+
+            const postCard = document.createElement("div");
+            postCard.className = "insta-card";
+
+            const caption = post.caption || "Zyroo Verse ❤️";
+
+            postCard.innerHTML = `
+                <a href="${post.permalink}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="insta-image-link">
+
+                    <img src="${image}"
+                         alt="Zyroo Verse Instagram post">
+                </a>
+
+                <div class="insta-caption">
+                    <p>${escapeHTML(caption)}</p>
+
+                    <a href="${post.permalink}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View on Instagram ↗
+                    </a>
+                </div>
+            `;
+
+            instaFeed.appendChild(postCard);
+        });
+
+    } catch (error) {
+        console.error("Instagram Feed Error:", error);
+        instaFeed.innerHTML = "<p>Unable to load Instagram posts.</p>";
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+loadInstagramPosts();
+
