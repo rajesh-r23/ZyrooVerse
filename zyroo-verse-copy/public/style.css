@@ -1312,3 +1312,437 @@ section {
       }
     }
     
+
+/* =================================
+   ZYROO VERSE - MOBILE RESPONSIVE
+   MAX WIDTH: 640px
+================================= */
+
+@media screen and (max-width: 640px) {
+
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    img, video {
+        max-width: 100%;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        height: auto;
+        min-height: 75px;
+        padding: 12px 15px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        position: sticky;
+    }
+
+    .brandName {
+        align-self: flex-start;
+        gap: 8px;
+    }
+
+    .brand-logo img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-info h1 {
+        font-size: 23px;
+    }
+
+    .brand-info h2 {
+        font-size: 20px;
+    }
+
+    .brand-info .tagspan {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .brand-info span {
+        font-size: 8px;
+        margin-bottom: 0;
+    }
+
+    .nav-icons {
+        position: absolute;
+        top: 20px;
+        right: 65px;
+        width: auto;
+        height: auto;
+        gap: 15px;
+    }
+
+    .menubar {
+        display: block;
+        position: absolute;
+        top: 22px;
+        right: 18px;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin-top: 15px;
+        padding: 10px;
+        gap: 5px;
+        border-radius: 15px;
+    }
+
+    .nav-links.Showmenu {
+        display: flex;
+    }
+
+    .nav-links a {
+        text-align: center;
+        padding: 12px;
+        width: 100%;
+    }
+
+    .nav-indicator {
+        display: none;
+    }
+
+    /* HERO SECTION */
+
+    .hero-section {
+        margin: 35px 18px;
+    }
+
+    .hero-section .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    .hero-section .hero-content .span2 {
+        font-size: clamp(40px, 11vw, 55px);
+        padding: 4px;
+    }
+
+    #collection-btn {
+        display: inline-block;
+        margin: 25px 0 0;
+    }
+
+    /* HOME CONTAINERS */
+
+    .container,
+    .container2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        min-height: auto;
+        gap: 15px;
+        padding: 12px;
+    }
+
+    .container .item,
+    .container2 .item {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .item img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1.15;
+        object-fit: cover;
+        border-radius: 18px;
+    }
+
+    .container .item p,
+    .container2 .item p {
+        font-size: 14px;
+        padding: 8px 2px;
+    }
+
+    /* GALLERY */
+
+    .gallery-page {
+        padding: 20px 12px 35px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .gallery-card {
+        padding: 7px;
+        border-radius: 18px;
+    }
+
+    .gallery-card video {
+        border-radius: 13px;
+    }
+
+    .gallery-card p {
+        font-size: 12px;
+        padding: 10px 3px;
+    }
+
+    .GalleryReel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* CRAFT INFO */
+
+    .craft-infoTitle {
+        padding: 25px 12px;
+        margin-top: 10px;
+    }
+
+    .craft-infoTitle h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: 1px;
+    }
+
+    .craft-infoTitle h3 {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .craft-infoTitle p {
+        font-size: 13px;
+        letter-spacing: 1px;
+        padding: 8px;
+    }
+
+    .Craftinfo-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 12px;
+    }
+
+    .Craftinfo-card {
+        padding: 25px;
+        border-radius: 25px;
+    }
+
+    .Craftinfo-card h1 {
+        font-size: 21px;
+    }
+
+    .Craftinfo-card p {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    /* PRODUCTS */
+
+    .products-container,
+    .products-containerHome {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 12px;
+        width: 100%;
+    }
+
+    .product-card,
+    .product-cardHome {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .product-image {
+        height: auto;
+        aspect-ratio: 1 / 1.1;
+    }
+
+    .product-heading h3 {
+        font-size: 12px;
+    }
+
+    .price {
+        font-size: 14px;
+    }
+
+    .view-details {
+        font-size: 9px;
+        padding: 9px 4px;
+    }
+
+    /* SHOP TITLE */
+
+    .shop-title {
+        margin: 15px;
+        padding: 12px;
+    }
+
+    /* PAGINATION */
+
+    .pagination {
+        gap: 6px;
+        margin: 25px 8px;
+        flex-wrap: wrap;
+    }
+
+    .pagination button {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    #pageNumbers {
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* PRODUCT DETAILS */
+
+    .product-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 18px;
+    }
+
+    .product-details .product-image,
+    .product-details .product-info {
+        width: 100%;
+    }
+
+    .product-details .product-image img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .product-info h1 {
+        font-size: 25px;
+    }
+
+    /* CART */
+
+    .cart-container {
+        margin: 20px auto;
+        padding: 12px;
+        width: 100%;
+    }
+
+    .cart-heading {
+        margin-bottom: 25px;
+    }
+
+    .cart-heading h1 {
+        font-size: 29px;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 13px;
+    }
+
+    .cart-item img {
+        width: 85px;
+        height: 85px;
+    }
+
+    .cart-item-info {
+        min-width: 0;
+    }
+
+    .cart-item-info h3 {
+        font-size: 14px;
+    }
+
+    .cart-item-info p {
+        font-size: 13px;
+    }
+
+    .remove-item {
+        margin-left: auto;
+    }
+
+    .cart-summary {
+        position: static;
+        padding: 20px;
+    }
+
+    .cart-summary h2 {
+        font-size: 20px;
+    }
+
+    .cart-total {
+        font-size: 19px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        padding: 35px 18px 15px;
+        border-radius: 25px;
+        min-height: auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 15px;
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+    }
+
+    .brand h2 {
+        font-size: 29px;
+    }
+
+    .description {
+        font-size: 14px;
+        line-height: 23px;
+    }
+
+    .footer h3 {
+        font-size: 10px;
+        margin-bottom: 15px;
+    }
+
+    .links li {
+        margin-bottom: 10px;
+    }
+
+    .links a {
+        font-size: 13px;
+    }
+
+    .contact {
+        grid-column: 1 / -1;
+    }
+
+    .contact address {
+        max-width: 240px;
+        font-size: 13px;
+    }
+
+    .watermark {
+        font-size: 65px;
+    }
+
+    .divider {
+        margin-top: 25px;
+    }
+
+}

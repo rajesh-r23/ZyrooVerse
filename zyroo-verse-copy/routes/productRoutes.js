@@ -24,7 +24,6 @@ router.get("/", async (req, res) => {
 });
 
 
-// ADD NEW PRODUCT
 router.post("/", async (req, res) => {
     try {
         const {
